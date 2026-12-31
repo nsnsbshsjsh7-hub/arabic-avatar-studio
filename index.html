@@ -18,6 +18,7 @@
       --primary-fg: #ffffff;
       --success: #22c55e;
       --warning: #f59e0b;
+      --error: #ef4444;
       --link: #60a5fa;
       --radius: 16px;
     }
@@ -34,6 +35,7 @@
         --primary-fg: #ffffff;
         --success: #16a34a;
         --warning: #d97706;
+        --error: #dc2626;
         --link: #2563eb;
       }
     }
@@ -87,11 +89,9 @@
       font-size: 12px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 580px) {
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
     .dropzone {
       border: 2px dashed var(--border);
@@ -129,6 +129,10 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-success {
+      background: var(--success); color: #fff;
+      border-color: transparent; font-weight: 700;
+    }
     .slider-row {
       display: flex; align-items: center; gap: 8px; font-size: 12px;
     }
@@ -157,10 +161,10 @@
       background: var(--primary); color: var(--primary-fg);
       border-color: var(--primary); font-weight: 700;
     }
-    textarea, input[type="password"] {
+    textarea, input[type="password"], input[type="text"] {
       width: 100%; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--fg);
-      padding: 9px 11px; font-size: 12px; font-family: inherit;
+      background: var(--bg); color: var(--fg);
+      padding: 10px 11px; font-size: 13px; font-family: inherit;
     }
     .progress-track {
       width: 100%; height: 8px; border-radius: 999px;
@@ -172,7 +176,12 @@
     .warn-box {
       border: 1px solid var(--warning); background: var(--surface);
       border-radius: 12px; padding: 12px; font-size: 12px;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .ok-box {
+      border: 1px solid var(--success); background: var(--surface);
+      border-radius: 12px; padding: 10px 12px; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .hidden { display: none !important; }
     video {
@@ -195,9 +204,36 @@
             <div class="muted">صورة + صوت عربي → تعبيرات وجه وشفاه وحركة رأس واقعية (مجاني 100%)</div>
           </div>
         </div>
-        <span class="badge">ZeroGPU مجاني</span>
+        <span class="badge">v2.0 مجاني</span>
       </div>
     </header>
+
+    <!-- Free GPU Activation Banner (Critical for VPN users!) -->
+    <section class="card" id="tokenCard">
+      <div id="tokenActiveBar" class="ok-box hidden">
+        <span id="tokenActiveText" style="color:var(--success);font-weight:700;">✅ تم تفعيل حصة الـ GPU المجانية</span>
+        <button id="editTokenBtn" type="button" class="btn" style="padding:5px 10px;font-size:12px;">تغيير المفتاح</button>
+      </div>
+
+      <div id="tokenSetupBox" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="row">
+          <strong style="font-size:13px;">🔑 تفعيل الـ GPU المجاني (مهم جداً عند استخدام VPN)</strong>
+          <span class="muted">بدون بطاقة بنكية</span>
+        </div>
+        <div class="muted" style="line-height:1.6;">
+          تشغيل الـ <strong>VPN</strong> يجعل عنوان IP مشتركاً فتكون حصة الزوار المجانية صفراً. لتشغيل التوليد الفوري مجاناً حتى مع الـ VPN:
+          <strong>1)</strong> اضغط الزر أدناه لإنشاء مفتاح <strong>Read</strong> مجاني (يبدأ بـ <span class="mono">hf_</span>)، ثم <strong>2)</strong> الصقه هنا مرة واحدة فقط.
+        </div>
+        <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener" class="btn" style="border-color:var(--primary);color:var(--link);">
+          🔗 1) إنشاء مفتاح Hugging Face مجاني (Read) بدون بطاقة
+        </a>
+        <div style="display:flex;gap:8px;">
+          <input id="hfTokenInput" type="password" dir="ltr" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+          <button id="saveTokenBtn" type="button" class="btn btn-success" style="white-space:nowrap;padding:10px 14px;">2) تفعيل</button>
+        </div>
+        <div id="tokenVerifyMsg" class="muted hidden"></div>
+      </div>
+    </section>
 
     <!-- Step 1: Portrait -->
     <section class="card">
@@ -263,7 +299,7 @@
           <canvas id="waveCanvas" width="600" height="92"></canvas>
           <div class="row muted">
             <span>الجزء المحدد: <strong id="clipLenText" class="mono" style="color:var(--fg);">0.0s</strong></span>
-            <span>الأفضل للسرعة والواقعية: 4 إلى 12 ثانية</span>
+            <span>الأفضل للواقعية والسرعة: 4 إلى 10 ثوانٍ</span>
           </div>
         </div>
 
@@ -301,29 +337,37 @@
         <h2>محرك الذكاء الاصطناعي ونبرة التفاعل</h2>
       </div>
 
-      <div class="grid-3">
-        <button type="button" data-engine="moda" class="engine-card active">
+      <div class="grid-2">
+        <button type="button" data-engine="longcat" class="engine-card active">
           <div class="row">
-            <strong style="font-size:13px;">⚡ MoDA السريع</strong>
-            <span style="font-size:11px;color:var(--success);font-weight:700;">موصى به</span>
+            <strong style="font-size:13px;">🏆 LongCat Avatar 1.6</strong>
+            <span style="font-size:11px;color:var(--success);font-weight:700;">الأكثر واقعية</span>
           </div>
-          <span class="muted">8 مشاعر حقيقية + رمش وحركة رأس طبيعية (الأسرع)</span>
+          <span class="muted">تعبيرات وجه وحركة رأس ويدين سينمائية — حصة مرنة حسب مدة الصوت</span>
         </button>
 
-        <button type="button" data-engine="fantasy" class="engine-card">
+        <button type="button" data-engine="vidu" class="engine-card">
           <div class="row">
-            <strong style="font-size:13px;">🎬 FantasyTalking</strong>
-            <span class="muted">Wan 14B</span>
+            <strong style="font-size:13px;">🌟 Vidu S3 Avatar</strong>
+            <span style="font-size:11px;color:var(--link);font-weight:700;">جديد 2026</span>
           </div>
-          <span class="muted">حركة جسم ورأس سينمائية مع وصف تفاعل كامل</span>
+          <span class="muted">تفاعل وجه طبيعي فائق مع نبرة الكلام العربي (1 إلى 10 ثوانٍ)</span>
         </button>
 
-        <button type="button" data-engine="echomimic" class="engine-card">
+        <button type="button" data-engine="ditto" class="engine-card">
           <div class="row">
-            <strong style="font-size:13px;">🎙️ EchoMimic</strong>
-            <span class="muted">متوازن</span>
+            <strong style="font-size:13px;">⚡ Ditto السريع</strong>
+            <span class="muted">أخف حصة (60s)</span>
           </div>
-          <span class="muted">مزامنة شفاه دقيقة وتعبيرات وجه ناعمة</span>
+          <span class="muted">سريع جداً بتعبيرات رمش وحركة رأس — يستهلك أقل حصة GPU</span>
+        </button>
+
+        <button type="button" data-engine="moda" class="engine-card">
+          <div class="row">
+            <strong style="font-size:13px;">😊 MoDA (8 مشاعر)</strong>
+            <span class="muted">تحكم بالشعور</span>
+          </div>
+          <span class="muted">اختيار شعور صريح (سعيد/مندهش/غاضب/حزين) + مزامنة دقيقة</span>
         </button>
       </div>
 
@@ -338,33 +382,18 @@
       </div>
 
       <div class="slider-row">
-        <span class="muted">قوة التعبيرات والحركة</span>
+        <span class="muted">قوة التعبيرات (MoDA)</span>
         <input id="cfgSlider" type="range" min="1.0" max="2.4" step="0.1" value="1.3" />
         <span id="cfgVal" class="mono" style="width:32px;text-align:left;">1.3</span>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:6px;">
         <div class="row muted">
-          <span>وصف التفاعل (مع FantasyTalking / Dreamina):</span>
+          <span>وصف التفاعل وحركة الوجه (مع LongCat 1.6 / Vidu S3):</span>
           <button id="copyPromptBtn" type="button" style="background:none;border:none;color:var(--link);font-weight:700;cursor:pointer;font-size:12px;">نسخ الوصف</button>
         </div>
         <textarea id="motionPrompt" rows="2" dir="ltr">A realistic person speaking expressively in Arabic, natural eye contact, subtle blinking, authentic eyebrow and head movements synced with speech, cinematic natural lighting</textarea>
       </div>
-
-      <details class="surface-box" style="font-size:12px;">
-        <summary style="cursor:pointer;font-weight:700;">🔑 مفتاح Hugging Face المجاني (اختياري — لزيادة الحصة اليومية بدون بطاقة)</summary>
-        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-          <div class="muted">
-            الموقع يعمل مجاناً بدون مفتاح ضمن حصة الزوار. وإذا امتلأت الحصة، أنشئ مفتاح <strong>Read</strong> مجاني (بدون بطاقة بنكية) من
-            <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>
-            والصقه هنا (يُحفظ في متصفحك فقط):
-          </div>
-          <div style="display:flex;gap:8px;">
-            <input id="hfTokenInput" type="password" dir="ltr" placeholder="hf_xxxxxxxxxxxxxxxxx" />
-            <button id="saveTokenBtn" type="button" class="btn" style="background:var(--primary);color:#fff;border:none;padding:8px 14px;">حفظ</button>
-          </div>
-        </div>
-      </details>
     </section>
 
     <!-- Step 4: Generate -->
@@ -381,13 +410,17 @@
       </div>
 
       <div id="fallbackBox" class="warn-box hidden">
-        <div id="fallbackMsg" style="font-weight:700;"></div>
-        <div class="muted">يمكنك تحميل الصورة المُجهَّزة (PNG) والصوت المنقّى (16kHz WAV) أعلاه ورفعهما مباشرة في أحد هذه المحركات المجانية:</div>
+        <div id="fallbackMsg" style="font-weight:700;line-height:1.6;"></div>
+        <div id="quickFixActions" class="grid-2 hidden">
+          <button id="scrollTokenBtn" type="button" class="btn btn-success">🔑 الصق مفتاح مجاني الآن</button>
+          <button id="switchDittoBtn" type="button" class="btn">⚡ جرّب Ditto (أقل حصة)</button>
+        </div>
+        <div class="muted">أو حمّل الصورة (PNG) والصوت (WAV) من الأعلى وافتح أي محرك مجاني مباشرة:</div>
         <div class="grid-2">
-          <a href="https://huggingface.co/spaces/multimodalart/MoDA-fast-talking-head" target="_blank" rel="noopener" class="btn">⚡ فتح MoDA مجاناً</a>
-          <a href="https://huggingface.co/spaces/acvlab/FantasyTalking" target="_blank" rel="noopener" class="btn">🎬 فتح FantasyTalking مجاناً</a>
-          <a href="https://huggingface.co/spaces/fffiloni/EchoMimic" target="_blank" rel="noopener" class="btn">🎙️ فتح EchoMimic مجاناً</a>
-          <a href="https://dreamina.capcut.com" target="_blank" rel="noopener" class="btn">🌟 فتح Dreamina مجاناً</a>
+          <a href="https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.6" target="_blank" rel="noopener" class="btn">🏆 فتح LongCat 1.6</a>
+          <a href="https://huggingface.co/spaces/hugging-apps/vidu-s3-avatar" target="_blank" rel="noopener" class="btn">🌟 فتح Vidu S3</a>
+          <a href="https://huggingface.co/spaces/multimodalart/MoDA-fast-talking-head" target="_blank" rel="noopener" class="btn">😊 فتح MoDA</a>
+          <a href="https://dreamina.capcut.com" target="_blank" rel="noopener" class="btn">🎬 فتح Dreamina</a>
         </div>
       </div>
 
@@ -409,23 +442,29 @@
 <script>
 (() => {
   const ENGINES = {
+    longcat: {
+      name: "LongCat Avatar 1.6",
+      base: "https://victor-longcat-video-avatar-1-6.hf.space",
+      apiName: "generate",
+      fallbackFnIndex: 2
+    },
+    vidu: {
+      name: "Vidu S3 Avatar",
+      base: "https://hugging-apps-vidu-s3-avatar.hf.space",
+      apiName: "generate",
+      fallbackFnIndex: 0
+    },
+    ditto: {
+      name: "Ditto السريع (60s)",
+      base: "https://acuna-personal-ditto-talkinghead.hf.space",
+      apiName: "process_talking_head_optimized",
+      fallbackFnIndex: 0
+    },
     moda: {
-      name: "MoDA Fast Expressive",
+      name: "MoDA Expressive",
       base: "https://multimodalart-moda-fast-talking-head.hf.space",
       apiName: "generate_motion",
       fallbackFnIndex: 0
-    },
-    fantasy: {
-      name: "FantasyTalking (Wan 14B)",
-      base: "https://acvlab-fantasytalking.hf.space",
-      apiName: "generate_video",
-      fallbackFnIndex: 1
-    },
-    echomimic: {
-      name: "EchoMimic",
-      base: "https://fffiloni-echomimic.hf.space",
-      apiName: "generate_video",
-      fallbackFnIndex: 3
     }
   };
 
@@ -463,7 +502,7 @@
   };
 
   const state = {
-    engine: "moda",
+    engine: "longcat",
     preset: "natural",
     img: null,
     zoom: 1.0,
@@ -484,21 +523,78 @@
   const $ = (id) => document.getElementById(id);
   const css = (v, fb) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb;
 
+  // === HF FREE TOKEN VERIFICATION ===
+  function showTokenActive(label) {
+    $("tokenActiveText").textContent = label;
+    $("tokenActiveBar").classList.remove("hidden");
+    $("tokenSetupBox").classList.add("hidden");
+  }
+
+  function showTokenSetup() {
+    $("tokenActiveBar").classList.add("hidden");
+    $("tokenSetupBox").classList.remove("hidden");
+  }
+
+  async function verifyAndSaveToken(tok, silent = false) {
+    const clean = tok.trim();
+    const msgEl = $("tokenVerifyMsg");
+    if (!clean) {
+      try { localStorage.removeItem("hf_free_token"); localStorage.removeItem("hf_free_user"); } catch (_) {}
+      showTokenSetup();
+      if (!silent) {
+        msgEl.classList.remove("hidden");
+        msgEl.style.color = "var(--muted)";
+        msgEl.textContent = "تم مسح المفتاح.";
+      }
+      return;
+    }
+    if (!clean.startsWith("hf_")) {
+      msgEl.classList.remove("hidden");
+      msgEl.style.color = "var(--error)";
+      msgEl.textContent = "⚠️ المفتاح يجب أن يبدأ بـ hf_ — تأكد من نسخه بالكامل من Hugging Face.";
+      return;
+    }
+    if (!silent) {
+      msgEl.classList.remove("hidden");
+      msgEl.style.color = "var(--muted)";
+      msgEl.textContent = "جارٍ التحقق من المفتاح...";
+    }
+    try {
+      const r = await fetch("https://huggingface.co/api/whoami-v2", {
+        headers: { "Authorization": "Bearer " + clean }
+      });
+      if (!r.ok) throw new Error("المفتاح غير صالح أو منتهي (HTTP " + r.status + ")");
+      const info = await r.json();
+      const uname = info.name || info.fullname || "حسابك";
+      try {
+        localStorage.setItem("hf_free_token", clean);
+        localStorage.setItem("hf_free_user", uname);
+      } catch (_) {}
+      msgEl.classList.add("hidden");
+      showTokenActive(`✅ مفعّل مجاناً بحساب @${uname} — يعمل حتى مع VPN`);
+    } catch (e) {
+      msgEl.classList.remove("hidden");
+      msgEl.style.color = "var(--error)";
+      msgEl.textContent = "⚠️ " + (e.message || "تعذر التحقق من المفتاح");
+    }
+  }
+
   try {
     const saved = localStorage.getItem("hf_free_token");
-    if (saved) $("hfTokenInput").value = saved;
+    const savedUser = localStorage.getItem("hf_free_user");
+    if (saved) {
+      $("hfTokenInput").value = saved;
+      showTokenActive(`✅ مفعّل مجاناً${savedUser ? " بحساب @" + savedUser : ""} — يعمل حتى مع VPN`);
+    }
   } catch (_) {}
 
-  $("saveTokenBtn").addEventListener("click", () => {
-    const val = $("hfTokenInput").value.trim();
-    try {
-      if (val) localStorage.setItem("hf_free_token", val);
-      else localStorage.removeItem("hf_free_token");
-    } catch (_) {}
-    $("saveTokenBtn").textContent = val ? "تم ✓" : "مُسح";
-    setTimeout(() => ($("saveTokenBtn").textContent = "حفظ"), 1500);
+  $("saveTokenBtn").addEventListener("click", () => verifyAndSaveToken($("hfTokenInput").value));
+  $("editTokenBtn").addEventListener("click", () => {
+    showTokenSetup();
+    $("hfTokenInput").focus();
   });
 
+  // === PORTRAIT CANVAS ===
   function drawPhoto() {
     const c = $("photoCanvas");
     const ctx = c.getContext("2d");
@@ -574,6 +670,7 @@
     a.click();
   });
 
+  // === AUDIO PROCESSING ===
   function drawWave() {
     const c = $("waveCanvas");
     const ctx = c.getContext("2d");
@@ -695,7 +792,7 @@
       state.audioBuffer = decoded;
       const dur = decoded.duration;
       state.trimStart = 0;
-      state.trimEnd = Math.min(dur, 12);
+      state.trimEnd = Math.min(dur, 10);
 
       $("trimStart").max = Math.max(0.1, dur - 0.5).toFixed(1);
       $("trimEnd").max = dur.toFixed(1);
@@ -773,12 +870,15 @@
     }
   });
 
-  document.querySelectorAll(".engine-card").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.engine = btn.dataset.engine;
-      document.querySelectorAll(".engine-card").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+  function selectEngine(engKey) {
+    state.engine = engKey;
+    document.querySelectorAll(".engine-card").forEach((b) => {
+      b.classList.toggle("active", b.dataset.engine === engKey);
     });
+  }
+
+  document.querySelectorAll(".engine-card").forEach((btn) => {
+    btn.addEventListener("click", () => selectEngine(btn.dataset.engine));
   });
 
   document.querySelectorAll(".chip").forEach((btn) => {
@@ -805,10 +905,25 @@
     } catch (_) {}
   });
 
+  $("scrollTokenBtn").addEventListener("click", () => {
+    showTokenSetup();
+    $("tokenCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("hfTokenInput").focus(), 400);
+  });
+
+  $("switchDittoBtn").addEventListener("click", () => {
+    selectEngine("ditto");
+    runGeneration();
+  });
+
+  // === LIVE ZEROGPU API CALL ===
   function authHeaders(extra = {}) {
     const h = { ...extra };
     const tok = $("hfTokenInput").value.trim();
-    if (tok) h["Authorization"] = "Bearer " + tok;
+    if (tok) {
+      h["Authorization"] = "Bearer " + tok;
+      h["X-HF-Authorization"] = "Bearer " + tok;
+    }
     return h;
   }
 
@@ -850,29 +965,34 @@
     const p = PRESETS[state.preset] || PRESETS.natural;
     const cfg = parseFloat($("cfgSlider").value) || 1.3;
     const dur = Math.max(1, state.wavDuration || 5);
+    const prompt = $("motionPrompt").value.trim() || p.prompt;
 
-    if (state.engine === "moda") {
-      return [imgData, wavData, p.modaEmotion, Math.max(1.0, Math.min(3.0, cfg))];
+    if (state.engine === "longcat") {
+      return [imgData, wavData, prompt, "480p", 42, "Clean speech (fast)", "DBCache faster"];
     }
-    if (state.engine === "fantasy") {
-      const rawFrames = Math.min(201, Math.max(49, Math.round(dur * 21)));
-      const alignedFrames = Math.floor((rawFrames - 1) / 4) * 4 + 1;
-      const prompt = $("motionPrompt").value.trim() || p.prompt;
-      const audioWeight = Math.min(2.0, Math.max(0.8, cfg));
-      return [imgData, wavData, prompt, 5.0, 5.0, audioWeight, 512, alignedFrames, 20, 1247];
+    if (state.engine === "vidu") {
+      const clampedDur = Math.min(10.0, Math.max(1.0, Math.ceil(dur * 10) / 10));
+      return [imgData, wavData, prompt, clampedDur, 42, null, null, null];
     }
-    const echoLen = Math.min(1200, Math.max(100, Math.ceil((dur * 24) / 10) * 10));
-    return [imgData, wavData, 512, 512, echoLen, 420, 0.1, 0.5, 12, 3, 2.5, 25, 16000, 24, "cuda"];
+    if (state.engine === "ditto") {
+      return [wavData, imgData, "", true, true, true];
+    }
+    return [imgData, wavData, p.modaEmotion, Math.max(1.0, Math.min(3.0, cfg))];
   }
 
   function extractVideoUrl(base, dataArr) {
     if (!Array.isArray(dataArr) || !dataArr.length) return null;
-    const item = dataArr[0];
-    if (!item) return null;
-    const vid = item.video || item;
-    if (typeof vid === "string") return vid.startsWith("http") ? vid : base + "/gradio_api/file=" + vid;
-    if (vid.url) return vid.url.startsWith("http") ? vid.url : base + vid.url;
-    if (vid.path) return base + "/gradio_api/file=" + vid.path;
+    for (const item of dataArr) {
+      if (!item) continue;
+      const vid = item.video || item;
+      if (typeof vid === "string" && (vid.includes(".mp4") || vid.startsWith("http"))) {
+        return vid.startsWith("http") ? vid : base + "/gradio_api/file=" + vid;
+      }
+      if (typeof vid === "object" && (vid.url || vid.path)) {
+        if (vid.url) return vid.url.startsWith("http") ? vid.url : base + vid.url;
+        if (vid.path) return base + "/gradio_api/file=" + vid.path;
+      }
+    }
     return null;
   }
 
@@ -884,6 +1004,8 @@
 
   async function runGeneration() {
     if (state.busy) return;
+    $("quickFixActions").classList.add("hidden");
+
     if (!state.photoBlob) {
       $("fallbackBox").classList.remove("hidden");
       $("fallbackMsg").textContent = "⚠️ اختر صورة الشخصية أولاً في الخطوة 1.";
@@ -980,7 +1102,7 @@
         }
       }
 
-      if (!finalVideoUrl) throw new Error("انتهى التنفيذ بدون رابط فيديو — جرّب محركاً آخر أو أضف مفتاح Hugging Face مجاني.");
+      if (!finalVideoUrl) throw new Error("انتهى التنفيذ بدون رابط فيديو — جرّب محركاً آخر.");
 
       setProgress(100, "تم التوليد بنجاح!", "");
       $("resultVideo").src = finalVideoUrl;
@@ -989,9 +1111,15 @@
       $("resultBox").classList.remove("hidden");
     } catch (err) {
       const msg = String(err && err.message || err);
+      const hasToken = Boolean($("hfTokenInput").value.trim());
       $("fallbackBox").classList.remove("hidden");
-      if (/ZeroGPU|quota/i.test(msg)) {
-        $("fallbackMsg").innerHTML = "⏳ <strong>انتهت حصة الزوار المجانية للـ GPU على هذا المحرك.</strong><br>الحل المجاني فوراً (بدون بطاقة): افتح <em>مفتاح Hugging Face المجاني</em> أعلاه وضع مفتاح Read مجاني، أو بدّل للمحرك الآخر.";
+      if (/ZeroGPU|quota|limit/i.test(msg)) {
+        $("quickFixActions").classList.remove("hidden");
+        if (!hasToken) {
+          $("fallbackMsg").innerHTML = "⏳ <strong>سبب المشكلة:</strong> الـ <strong>VPN</strong> (أو الـ IP المشترك) يجعل حصة الزوار المجانية صفراً.<br>✅ <strong>الحل الفوري المجاني (بدون بطاقة):</strong> أطفئ الـ VPN وجرّب، أو الأفضل الصق <strong>مفتاح Hugging Face Read مجاني</strong> بالأعلى ليشتغل حتى مع الـ VPN!";
+        } else {
+          $("fallbackMsg").innerHTML = "⏳ <strong>استُنفدت حصتك اليومية على هذا المحرك أو المقطع طويل على المتبقي منها.</strong><br>قصّر الصوت إلى 4–6 ثوانٍ وجرّب <strong>Ditto (60s)</strong> أو افتح <strong>Dreamina</strong> مجاناً.";
+        }
       } else {
         $("fallbackMsg").textContent = "⚠️ " + msg;
       }
