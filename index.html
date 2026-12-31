@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>استوديو الشخصية الناطقة بالعربي — مجاني 100%</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #161f33;
+      --border: #27344f;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --link: #60a5fa;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #f1f5f9;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --fg: #0f172a;
+        --muted: #475569;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --primary-fg: #ffffff;
+        --success: #16a34a;
+        --warning: #d97706;
+        --link: #2563eb;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; }
+    h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--success);
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 580px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; cursor: pointer; transition: border-color .15s;
+    }
+    .dropzone:hover { border-color: var(--primary); }
+    input[type="file"] { display: none; }
+    canvas#photoCanvas {
+      width: 188px; height: 188px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: block; margin: 0 auto;
+    }
+    canvas#waveCanvas {
+      width: 100%; height: 92px; border-radius: 10px; display: block;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: center; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: opacity .15s, border-color .15s;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: transparent; font-weight: 800; font-size: 15px; padding: 14px 16px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .slider-row {
+      display: flex; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .surface-box {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .engine-card {
+      text-align: right; border: 1px solid var(--border);
+      background: var(--surface); border-radius: 12px;
+      padding: 11px; cursor: pointer; color: var(--fg);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .engine-card.active {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 2px rgba(59,130,246,.18);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 700;
+    }
+    textarea, input[type="password"] {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--fg);
+      padding: 9px 11px; font-size: 12px; font-family: inherit;
+    }
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--bg); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--primary); transition: width .3s ease;
+    }
+    .warn-box {
+      border: 1px solid var(--warning); background: var(--surface);
+      border-radius: 12px; padding: 12px; font-size: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .hidden { display: none !important; }
+    video {
+      width: 100%; max-height: 440px; border-radius: 12px;
+      border: 1px solid var(--border); background: #000;
+    }
+    audio { width: 100%; height: 40px; }
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="card">
+      <div class="row">
+        <div class="brand">
+          <div class="logo">🎬</div>
+          <div>
+            <h1>استوديو الشخصية الناطقة بالعربي</h1>
+            <div class="muted">صورة + صوت عربي → تعبيرات وجه وشفاه وحركة رأس واقعية (مجاني 100%)</div>
+          </div>
+        </div>
+        <span class="badge">ZeroGPU مجاني</span>
+      </div>
+    </header>
+
+    <!-- Step 1: Portrait -->
+    <section class="card">
+      <div class="row">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="step-num">1</span>
+          <h2>صورة الشخصية</h2>
+        </div>
+        <span id="imgStatus" class="muted">لم تُختر صورة بعد</span>
+      </div>
+
+      <div class="grid-2" style="align-items:center;">
+        <label class="dropzone">
+          <span style="font-size:28px;">🖼️</span>
+          <strong style="font-size:13px;">اضغط لاختيار صورة من الهاتف</strong>
+          <span class="muted">وجْه أمامي واضح وإضاءة جيدة</span>
+          <input id="photoInput" type="file" accept="image/*" />
+        </label>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <canvas id="photoCanvas" width="512" height="512"></canvas>
+          <div id="photoControls" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="slider-row">
+              <span class="muted">تقريب</span>
+              <input id="zoomSlider" type="range" min="1" max="2.4" step="0.05" value="1" />
+              <span id="zoomVal" class="mono" style="width:36px;text-align:left;">1.0x</span>
+            </div>
+            <div class="slider-row">
+              <span class="muted">أعلى/أسفل</span>
+              <input id="offsetYSlider" type="range" min="-0.45" max="0.45" step="0.02" value="0" />
+              <span id="offsetYVal" class="mono" style="width:36px;text-align:left;">0%</span>
+            </div>
+            <button id="downloadPhotoBtn" type="button" class="btn">⬇️ حفظ الصورة المُجهَّزة (PNG)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Audio -->
+    <section class="card">
+      <div class="row">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="step-num">2</span>
+          <h2>التسجيل الصوتي العربي (MP3 / WAV / ميكروفون)</h2>
+        </div>
+        <span id="audioStatus" class="muted">لم يُختر صوت</span>
+      </div>
+
+      <div class="grid-2">
+        <label class="btn" style="cursor:pointer;">
+          <span>🎵</span>
+          <span>رفع ملف صوت (MP3 / WAV / M4A)</span>
+          <input id="audioInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.webm" />
+        </label>
+        <button id="micBtn" type="button" class="btn">
+          <span id="micDot">🎙️</span>
+          <span id="micLabel">تسجيل مباشر من الميكروفون</span>
+        </button>
+      </div>
+
+      <div id="audioEditor" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="surface-box" style="display:flex;flex-direction:column;gap:6px;">
+          <canvas id="waveCanvas" width="600" height="92"></canvas>
+          <div class="row muted">
+            <span>الجزء المحدد: <strong id="clipLenText" class="mono" style="color:var(--fg);">0.0s</strong></span>
+            <span>الأفضل للسرعة والواقعية: 4 إلى 12 ثانية</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="row muted"><span>بداية القص</span><span id="startVal" class="mono">0.0s</span></div>
+            <input id="trimStart" type="range" min="0" max="10" step="0.1" value="0" style="width:100%;accent-color:var(--primary);" />
+          </div>
+          <div>
+            <div class="row muted"><span>نهاية القص</span><span id="endVal" class="mono">10.0s</span></div>
+            <input id="trimEnd" type="range" min="0.5" max="10" step="0.1" value="10" style="width:100%;accent-color:var(--primary);" />
+          </div>
+        </div>
+
+        <label class="surface-box row" style="cursor:pointer;">
+          <div>
+            <div style="font-weight:700;font-size:12px;">✨ تنقية الصوت العربي تلقائياً (16kHz WAV)</div>
+            <div class="muted">يزيل الضوضاء المنخفضة ويوضّح مخارج الحروف لتطابق شفاه أدق</div>
+          </div>
+          <input id="enhanceToggle" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--primary);" />
+        </label>
+
+        <audio id="audioPreview" controls></audio>
+        <div class="grid-2">
+          <button id="rebuildWavBtn" type="button" class="btn">🔄 تطبيق القص والتنقية</button>
+          <button id="downloadWavBtn" type="button" class="btn">⬇️ حفظ الصوت WAV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Engine & Emotion -->
+    <section class="card">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="step-num">3</span>
+        <h2>محرك الذكاء الاصطناعي ونبرة التفاعل</h2>
+      </div>
+
+      <div class="grid-3">
+        <button type="button" data-engine="moda" class="engine-card active">
+          <div class="row">
+            <strong style="font-size:13px;">⚡ MoDA السريع</strong>
+            <span style="font-size:11px;color:var(--success);font-weight:700;">موصى به</span>
+          </div>
+          <span class="muted">8 مشاعر حقيقية + رمش وحركة رأس طبيعية (الأسرع)</span>
+        </button>
+
+        <button type="button" data-engine="fantasy" class="engine-card">
+          <div class="row">
+            <strong style="font-size:13px;">🎬 FantasyTalking</strong>
+            <span class="muted">Wan 14B</span>
+          </div>
+          <span class="muted">حركة جسم ورأس سينمائية مع وصف تفاعل كامل</span>
+        </button>
+
+        <button type="button" data-engine="echomimic" class="engine-card">
+          <div class="row">
+            <strong style="font-size:13px;">🎙️ EchoMimic</strong>
+            <span class="muted">متوازن</span>
+          </div>
+          <span class="muted">مزامنة شفاه دقيقة وتعبيرات وجه ناعمة</span>
+        </button>
+      </div>
+
+      <div class="muted" style="font-weight:700;">اختر أسلوب التفاعل وتعبيرات الوجه:</div>
+      <div class="chips">
+        <button type="button" data-preset="natural" class="chip active">🎯 تلقائي مع الصوت</button>
+        <button type="button" data-preset="happy" class="chip">😊 سعيد ومتحمس</button>
+        <button type="button" data-preset="confident" class="chip">🎙️ جاد وواثق</button>
+        <button type="button" data-preset="surprise" class="chip">😮 مندهش ومندفع</button>
+        <button type="button" data-preset="sad" class="chip">😢 حزين ومؤثر</button>
+        <button type="button" data-preset="angry" class="chip">😠 حازم وغاضب</button>
+      </div>
+
+      <div class="slider-row">
+        <span class="muted">قوة التعبيرات والحركة</span>
+        <input id="cfgSlider" type="range" min="1.0" max="2.4" step="0.1" value="1.3" />
+        <span id="cfgVal" class="mono" style="width:32px;text-align:left;">1.3</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="row muted">
+          <span>وصف التفاعل (مع FantasyTalking / Dreamina):</span>
+          <button id="copyPromptBtn" type="button" style="background:none;border:none;color:var(--link);font-weight:700;cursor:pointer;font-size:12px;">نسخ الوصف</button>
+        </div>
+        <textarea id="motionPrompt" rows="2" dir="ltr">A realistic person speaking expressively in Arabic, natural eye contact, subtle blinking, authentic eyebrow and head movements synced with speech, cinematic natural lighting</textarea>
+      </div>
+
+      <details class="surface-box" style="font-size:12px;">
+        <summary style="cursor:pointer;font-weight:700;">🔑 مفتاح Hugging Face المجاني (اختياري — لزيادة الحصة اليومية بدون بطاقة)</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+          <div class="muted">
+            الموقع يعمل مجاناً بدون مفتاح ضمن حصة الزوار. وإذا امتلأت الحصة، أنشئ مفتاح <strong>Read</strong> مجاني (بدون بطاقة بنكية) من
+            <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>
+            والصقه هنا (يُحفظ في متصفحك فقط):
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="hfTokenInput" type="password" dir="ltr" placeholder="hf_xxxxxxxxxxxxxxxxx" />
+            <button id="saveTokenBtn" type="button" class="btn" style="background:var(--primary);color:#fff;border:none;padding:8px 14px;">حفظ</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Step 4: Generate -->
+    <section class="card">
+      <button id="generateBtn" type="button" class="btn btn-primary">✨ توليد الفيديو الواقعي مجاناً الآن</button>
+
+      <div id="progressBox" class="surface-box hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row" style="font-size:12px;">
+          <strong id="statusText">جارٍ التجهيز...</strong>
+          <span id="timerText" class="mono muted">0s</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:10%;"></div></div>
+        <div id="statusDetail" class="muted"></div>
+      </div>
+
+      <div id="fallbackBox" class="warn-box hidden">
+        <div id="fallbackMsg" style="font-weight:700;"></div>
+        <div class="muted">يمكنك تحميل الصورة المُجهَّزة (PNG) والصوت المنقّى (16kHz WAV) أعلاه ورفعهما مباشرة في أحد هذه المحركات المجانية:</div>
+        <div class="grid-2">
+          <a href="https://huggingface.co/spaces/multimodalart/MoDA-fast-talking-head" target="_blank" rel="noopener" class="btn">⚡ فتح MoDA مجاناً</a>
+          <a href="https://huggingface.co/spaces/acvlab/FantasyTalking" target="_blank" rel="noopener" class="btn">🎬 فتح FantasyTalking مجاناً</a>
+          <a href="https://huggingface.co/spaces/fffiloni/EchoMimic" target="_blank" rel="noopener" class="btn">🎙️ فتح EchoMimic مجاناً</a>
+          <a href="https://dreamina.capcut.com" target="_blank" rel="noopener" class="btn">🌟 فتح Dreamina مجاناً</a>
+        </div>
+      </div>
+
+      <div id="resultBox" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row" style="font-size:12px;">
+          <strong style="color:var(--success);">✅ تم توليد الفيديو الواقعي بنجاح!</strong>
+          <span id="usedEngineTag" class="muted"></span>
+        </div>
+        <video id="resultVideo" controls playsinline></video>
+        <div class="grid-2">
+          <a id="downloadVideoBtn" download="arabic_talking_avatar.mp4" href="#" class="btn btn-primary" style="font-size:13px;padding:11px;">⬇️ تحميل الفيديو MP4</a>
+          <button id="retryBtn" type="button" class="btn">تجربة محرك آخر</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+(() => {
+  const ENGINES = {
+    moda: {
+      name: "MoDA Fast Expressive",
+      base: "https://multimodalart-moda-fast-talking-head.hf.space",
+      apiName: "generate_motion",
+      fallbackFnIndex: 0
+    },
+    fantasy: {
+      name: "FantasyTalking (Wan 14B)",
+      base: "https://acvlab-fantasytalking.hf.space",
+      apiName: "generate_video",
+      fallbackFnIndex: 1
+    },
+    echomimic: {
+      name: "EchoMimic",
+      base: "https://fffiloni-echomimic.hf.space",
+      apiName: "generate_video",
+      fallbackFnIndex: 3
+    }
+  };
+
+  const PRESETS = {
+    natural: {
+      modaEmotion: "None",
+      cfg: 1.25,
+      prompt: "A realistic person speaking expressively in Arabic, natural eye contact, subtle blinking, authentic eyebrow and head movements synced with speech, cinematic natural lighting"
+    },
+    happy: {
+      modaEmotion: "Happiness",
+      cfg: 1.4,
+      prompt: "A cheerful enthusiastic person speaking warmly in Arabic with a genuine smile, lively expressive eyebrows, natural head nods and engaging eye contact, bright natural lighting"
+    },
+    confident: {
+      modaEmotion: "Neutral",
+      cfg: 1.3,
+      prompt: "A confident professional speaker talking clearly in Arabic, steady persuasive eye contact, authoritative subtle head gestures, natural blinking, studio portrait lighting"
+    },
+    surprise: {
+      modaEmotion: "Surprise",
+      cfg: 1.5,
+      prompt: "An animated person speaking with genuine excitement and surprise in Arabic, raised eyebrows, dynamic facial reactions and energetic head motion, sharp realistic video"
+    },
+    sad: {
+      modaEmotion: "Sadness",
+      cfg: 1.3,
+      prompt: "An emotional person speaking softly and sincerely in Arabic, gentle empathetic eye expression, slow natural head tilts and subtle blinking, soft dramatic lighting"
+    },
+    angry: {
+      modaEmotion: "Anger",
+      cfg: 1.45,
+      prompt: "A passionate serious person speaking firmly and intensely in Arabic, furrowed brows, strong assertive head emphasis and intense eye contact, crisp realistic portrait"
+    }
+  };
+
+  const state = {
+    engine: "moda",
+    preset: "natural",
+    img: null,
+    zoom: 1.0,
+    offsetY: 0,
+    photoBlob: null,
+    audioBuffer: null,
+    trimStart: 0,
+    trimEnd: 0,
+    wavBlob: null,
+    wavUrl: null,
+    wavDuration: 0,
+    mediaRecorder: null,
+    recChunks: [],
+    isRecording: false,
+    busy: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const css = (v, fb) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb;
+
+  try {
+    const saved = localStorage.getItem("hf_free_token");
+    if (saved) $("hfTokenInput").value = saved;
+  } catch (_) {}
+
+  $("saveTokenBtn").addEventListener("click", () => {
+    const val = $("hfTokenInput").value.trim();
+    try {
+      if (val) localStorage.setItem("hf_free_token", val);
+      else localStorage.removeItem("hf_free_token");
+    } catch (_) {}
+    $("saveTokenBtn").textContent = val ? "تم ✓" : "مُسح";
+    setTimeout(() => ($("saveTokenBtn").textContent = "حفظ"), 1500);
+  });
+
+  function drawPhoto() {
+    const c = $("photoCanvas");
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = css("--surface", "#111827");
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    if (!state.img) {
+      ctx.strokeStyle = css("--border", "#334155");
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.ellipse(256, 225, 115, 145, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = css("--muted", "#94a3b8");
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("معاينة الصورة 512×512", 256, 430);
+      return;
+    }
+
+    const im = state.img;
+    const scale = Math.max(c.width / im.width, c.height / im.height) * state.zoom;
+    const w = im.width * scale;
+    const h = im.height * scale;
+    const x = (c.width - w) / 2;
+    const y = (c.height - h) / 2 + state.offsetY * c.height;
+    ctx.drawImage(im, x, y, w, h);
+    c.toBlob((blob) => { state.photoBlob = blob; }, "image/png");
+  }
+
+  $("photoInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        state.img = im;
+        state.zoom = 1.0;
+        state.offsetY = 0;
+        $("zoomSlider").value = "1";
+        $("offsetYSlider").value = "0";
+        $("zoomVal").textContent = "1.0x";
+        $("offsetYVal").textContent = "0%";
+        $("photoControls").classList.remove("hidden");
+        $("imgStatus").textContent = "جاهزة (512×512) ✓";
+        drawPhoto();
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("zoomSlider").addEventListener("input", (e) => {
+    state.zoom = parseFloat(e.target.value);
+    $("zoomVal").textContent = state.zoom.toFixed(1) + "x";
+    drawPhoto();
+  });
+
+  $("offsetYSlider").addEventListener("input", (e) => {
+    state.offsetY = parseFloat(e.target.value);
+    $("offsetYVal").textContent = Math.round(state.offsetY * 100) + "%";
+    drawPhoto();
+  });
+
+  $("downloadPhotoBtn").addEventListener("click", () => {
+    if (!state.photoBlob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(state.photoBlob);
+    a.download = "portrait_512.png";
+    a.click();
+  });
+
+  function drawWave() {
+    const c = $("waveCanvas");
+    const ctx = c.getContext("2d");
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = css("--bg", "#0b1120");
+    ctx.fillRect(0, 0, W, H);
+    if (!state.audioBuffer) return;
+
+    const data = state.audioBuffer.getChannelData(0);
+    const dur = state.audioBuffer.duration;
+    const step = Math.max(1, Math.floor(data.length / W));
+    const startX = (state.trimStart / dur) * W;
+    const endX = (state.trimEnd / dur) * W;
+
+    ctx.fillStyle = css("--card", "#161f33");
+    ctx.fillRect(startX, 0, Math.max(2, endX - startX), H);
+
+    const activeCol = css("--primary", "#3b82f6");
+    const mutedCol = css("--muted", "#64748b");
+
+    for (let x = 0; x < W; x++) {
+      let min = 1, max = -1;
+      const base = x * step;
+      for (let j = 0; j < step && base + j < data.length; j++) {
+        const s = data[base + j];
+        if (s < min) min = s;
+        if (s > max) max = s;
+      }
+      ctx.fillStyle = (x >= startX && x <= endX) ? activeCol : mutedCol;
+      const y1 = (1 - Math.max(-1, Math.min(1, max))) * (H / 2);
+      const y2 = (1 - Math.max(-1, Math.min(1, min))) * (H / 2);
+      ctx.fillRect(x, y1, 1, Math.max(1.5, y2 - y1));
+    }
+
+    ctx.fillStyle = css("--success", "#22c55e");
+    ctx.fillRect(startX, 0, 2, H);
+    ctx.fillRect(Math.max(0, endX - 2), 0, 2, H);
+  }
+
+  function encodeWav16kMono(samples, sr) {
+    let peak = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const a = Math.abs(samples[i]);
+      if (a > peak) peak = a;
+    }
+    const gain = peak > 0.01 ? Math.min(3.5, 0.9 / peak) : 1.0;
+
+    const n = samples.length;
+    const buf = new ArrayBuffer(44 + n * 2);
+    const v = new DataView(buf);
+    const str = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+
+    str(0, "RIFF");
+    v.setUint32(4, 36 + n * 2, true);
+    str(8, "WAVE");
+    str(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true);
+    v.setUint32(28, sr * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    str(36, "data");
+    v.setUint32(40, n * 2, true);
+
+    let off = 44;
+    for (let i = 0; i < n; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i] * gain));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      off += 2;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  async function buildCleanWav() {
+    if (!state.audioBuffer) return;
+    const sr = 16000;
+    const dur = Math.max(0.5, state.trimEnd - state.trimStart);
+    const offline = new OfflineAudioContext(1, Math.ceil(dur * sr), sr);
+    const src = offline.createBufferSource();
+    src.buffer = state.audioBuffer;
+
+    if ($("enhanceToggle").checked) {
+      const hp = offline.createBiquadFilter();
+      hp.type = "highpass"; hp.frequency.value = 85;
+      const pres = offline.createBiquadFilter();
+      pres.type = "peaking"; pres.frequency.value = 2800; pres.Q.value = 1.0; pres.gain.value = 3.2;
+      const comp = offline.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.12;
+      src.connect(hp); hp.connect(pres); pres.connect(comp); comp.connect(offline.destination);
+    } else {
+      src.connect(offline.destination);
+    }
+
+    src.start(0, state.trimStart, dur);
+    const rendered = await offline.startRendering();
+    const wav = encodeWav16kMono(rendered.getChannelData(0), sr);
+
+    if (state.wavUrl) URL.revokeObjectURL(state.wavUrl);
+    state.wavBlob = wav;
+    state.wavDuration = dur;
+    state.wavUrl = URL.createObjectURL(wav);
+    $("audioPreview").src = state.wavUrl;
+    $("clipLenText").textContent = dur.toFixed(1) + "s";
+    $("audioStatus").textContent = `جاهز (${dur.toFixed(1)}s WAV) ✓`;
+    drawWave();
+  }
+
+  async function loadAudioBlob(blob) {
+    $("audioStatus").textContent = "جارٍ تحليل الصوت...";
+    try {
+      const ab = await blob.arrayBuffer();
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const decoded = await ctx.decodeAudioData(ab);
+      await ctx.close();
+
+      state.audioBuffer = decoded;
+      const dur = decoded.duration;
+      state.trimStart = 0;
+      state.trimEnd = Math.min(dur, 12);
+
+      $("trimStart").max = Math.max(0.1, dur - 0.5).toFixed(1);
+      $("trimEnd").max = dur.toFixed(1);
+      $("trimStart").value = "0";
+      $("trimEnd").value = state.trimEnd.toFixed(1);
+      $("startVal").textContent = "0.0s";
+      $("endVal").textContent = state.trimEnd.toFixed(1) + "s";
+      $("audioEditor").classList.remove("hidden");
+      await buildCleanWav();
+    } catch (_) {
+      $("audioStatus").textContent = "تعذر قراءة الملف — جرّب MP3 أو WAV آخر";
+    }
+  }
+
+  $("audioInput").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) loadAudioBlob(f);
+  });
+
+  $("trimStart").addEventListener("input", (e) => {
+    let v = parseFloat(e.target.value);
+    if (v >= state.trimEnd - 0.5) v = Math.max(0, state.trimEnd - 0.5);
+    state.trimStart = v;
+    e.target.value = v.toFixed(1);
+    $("startVal").textContent = v.toFixed(1) + "s";
+    $("clipLenText").textContent = (state.trimEnd - state.trimStart).toFixed(1) + "s";
+    drawWave();
+  });
+
+  $("trimEnd").addEventListener("input", (e) => {
+    let v = parseFloat(e.target.value);
+    if (v <= state.trimStart + 0.5) v = Math.min(state.audioBuffer.duration, state.trimStart + 0.5);
+    state.trimEnd = v;
+    e.target.value = v.toFixed(1);
+    $("endVal").textContent = v.toFixed(1) + "s";
+    $("clipLenText").textContent = (state.trimEnd - state.trimStart).toFixed(1) + "s";
+    drawWave();
+  });
+
+  $("rebuildWavBtn").addEventListener("click", buildCleanWav);
+  $("enhanceToggle").addEventListener("change", buildCleanWav);
+
+  $("downloadWavBtn").addEventListener("click", () => {
+    if (!state.wavUrl) return;
+    const a = document.createElement("a");
+    a.href = state.wavUrl;
+    a.download = "arabic_voice_16k.wav";
+    a.click();
+  });
+
+  $("micBtn").addEventListener("click", async () => {
+    if (state.isRecording && state.mediaRecorder) {
+      state.mediaRecorder.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.recChunks = [];
+      const mr = new MediaRecorder(stream);
+      state.mediaRecorder = mr;
+      state.isRecording = true;
+      $("micDot").textContent = "⏹️";
+      $("micLabel").textContent = "إيقاف التسجيل وحفظ الصوت";
+      mr.ondataavailable = (ev) => { if (ev.data.size > 0) state.recChunks.push(ev.data); };
+      mr.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        state.isRecording = false;
+        $("micDot").textContent = "🎙️";
+        $("micLabel").textContent = "تسجيل مباشر من الميكروفون";
+        loadAudioBlob(new Blob(state.recChunks, { type: mr.mimeType || "audio/webm" }));
+      };
+      mr.start();
+    } catch (_) {
+      $("audioStatus").textContent = "لم يُسمح بالميكروفون — استخدم رفع ملف صوت";
+    }
+  });
+
+  document.querySelectorAll(".engine-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.engine = btn.dataset.engine;
+      document.querySelectorAll(".engine-card").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.preset = btn.dataset.preset;
+      const p = PRESETS[state.preset];
+      document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      $("cfgSlider").value = String(p.cfg);
+      $("cfgVal").textContent = p.cfg.toFixed(1);
+      $("motionPrompt").value = p.prompt;
+    });
+  });
+
+  $("cfgSlider").addEventListener("input", (e) => {
+    $("cfgVal").textContent = parseFloat(e.target.value).toFixed(1);
+  });
+
+  $("copyPromptBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("motionPrompt").value);
+      $("copyPromptBtn").textContent = "تم النسخ ✓";
+      setTimeout(() => ($("copyPromptBtn").textContent = "نسخ الوصف"), 1500);
+    } catch (_) {}
+  });
+
+  function authHeaders(extra = {}) {
+    const h = { ...extra };
+    const tok = $("hfTokenInput").value.trim();
+    if (tok) h["Authorization"] = "Bearer " + tok;
+    return h;
+  }
+
+  async function resolveFnIndex(base, apiName, fallback) {
+    try {
+      const r = await fetch(base + "/config", { headers: authHeaders() });
+      if (!r.ok) return fallback;
+      const cfg = await r.json();
+      const deps = cfg.dependencies || [];
+      for (let i = 0; i < deps.length; i++) {
+        if (String(deps[i].api_name || "").replace(/^\/+/, "") === apiName) return i;
+      }
+    } catch (_) {}
+    return fallback;
+  }
+
+  async function uploadToGradio(base, blob, filename) {
+    const fd = new FormData();
+    fd.append("files", blob, filename);
+    const r = await fetch(base + "/gradio_api/upload", {
+      method: "POST",
+      headers: authHeaders(),
+      body: fd
+    });
+    if (!r.ok) throw new Error("فشل رفع الملف (HTTP " + r.status + ")");
+    const arr = await r.json();
+    const path = Array.isArray(arr) ? arr[0] : arr;
+    return {
+      path,
+      url: base + "/gradio_api/file=" + path,
+      orig_name: filename,
+      mime_type: blob.type || "application/octet-stream",
+      is_stream: false,
+      meta: { _type: "gradio.FileData" }
+    };
+  }
+
+  function buildEnginePayload(imgData, wavData) {
+    const p = PRESETS[state.preset] || PRESETS.natural;
+    const cfg = parseFloat($("cfgSlider").value) || 1.3;
+    const dur = Math.max(1, state.wavDuration || 5);
+
+    if (state.engine === "moda") {
+      return [imgData, wavData, p.modaEmotion, Math.max(1.0, Math.min(3.0, cfg))];
+    }
+    if (state.engine === "fantasy") {
+      const rawFrames = Math.min(201, Math.max(49, Math.round(dur * 21)));
+      const alignedFrames = Math.floor((rawFrames - 1) / 4) * 4 + 1;
+      const prompt = $("motionPrompt").value.trim() || p.prompt;
+      const audioWeight = Math.min(2.0, Math.max(0.8, cfg));
+      return [imgData, wavData, prompt, 5.0, 5.0, audioWeight, 512, alignedFrames, 20, 1247];
+    }
+    const echoLen = Math.min(1200, Math.max(100, Math.ceil((dur * 24) / 10) * 10));
+    return [imgData, wavData, 512, 512, echoLen, 420, 0.1, 0.5, 12, 3, 2.5, 25, 16000, 24, "cuda"];
+  }
+
+  function extractVideoUrl(base, dataArr) {
+    if (!Array.isArray(dataArr) || !dataArr.length) return null;
+    const item = dataArr[0];
+    if (!item) return null;
+    const vid = item.video || item;
+    if (typeof vid === "string") return vid.startsWith("http") ? vid : base + "/gradio_api/file=" + vid;
+    if (vid.url) return vid.url.startsWith("http") ? vid.url : base + vid.url;
+    if (vid.path) return base + "/gradio_api/file=" + vid.path;
+    return null;
+  }
+
+  function setProgress(pct, title, detail) {
+    $("progressBar").style.width = pct + "%";
+    $("statusText").textContent = title;
+    $("statusDetail").textContent = detail || "";
+  }
+
+  async function runGeneration() {
+    if (state.busy) return;
+    if (!state.photoBlob) {
+      $("fallbackBox").classList.remove("hidden");
+      $("fallbackMsg").textContent = "⚠️ اختر صورة الشخصية أولاً في الخطوة 1.";
+      return;
+    }
+    if (!state.wavBlob) {
+      $("fallbackBox").classList.remove("hidden");
+      $("fallbackMsg").textContent = "⚠️ ارفع ملف الصوت العربي أو سجّل صوتك أولاً في الخطوة 2.";
+      return;
+    }
+
+    await buildCleanWav();
+
+    const eng = ENGINES[state.engine];
+    state.busy = true;
+    $("generateBtn").disabled = true;
+    $("fallbackBox").classList.add("hidden");
+    $("resultBox").classList.add("hidden");
+    $("progressBox").classList.remove("hidden");
+
+    const t0 = Date.now();
+    const timer = setInterval(() => {
+      $("timerText").textContent = Math.floor((Date.now() - t0) / 1000) + "s";
+    }, 500);
+
+    try {
+      setProgress(12, "جارٍ الاتصال بمحرك " + eng.name + "...", "التحقق من حالة الـ GPU المجاني");
+      const fnIndex = await resolveFnIndex(eng.base, eng.apiName, eng.fallbackFnIndex);
+
+      setProgress(28, "جارٍ رفع الصورة والصوت المنقّى...", "إرسال 512×512 PNG و 16kHz WAV");
+      const [imgData, wavData] = await Promise.all([
+        uploadToGradio(eng.base, state.photoBlob, "portrait.png"),
+        uploadToGradio(eng.base, state.wavBlob, "arabic_voice.wav")
+      ]);
+
+      setProgress(45, "جارٍ الدخول لطابور الـ GPU المجاني...", "تجهيز تعبيرات الوجه ومزامنة الصوت العربي");
+      const sessionHash = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const joinRes = await fetch(eng.base + "/gradio_api/queue/join", {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          data: buildEnginePayload(imgData, wavData),
+          fn_index: fnIndex,
+          session_hash: sessionHash,
+          trigger_id: 1
+        })
+      });
+      if (!joinRes.ok) throw new Error("رفض الطابور الطلب (HTTP " + joinRes.status + ")");
+
+      const sseRes = await fetch(eng.base + "/gradio_api/queue/data?session_hash=" + encodeURIComponent(sessionHash), {
+        headers: authHeaders()
+      });
+      if (!sseRes.ok || !sseRes.body) throw new Error("تعذر فتح بث التقدم (HTTP " + sseRes.status + ")");
+
+      const reader = sseRes.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      let finalVideoUrl = null;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() || "";
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line.startsWith("data:")) continue;
+          let msg;
+          try { msg = JSON.parse(line.slice(5).trim()); } catch (_) { continue; }
+
+          if (msg.msg === "estimation") {
+            const rank = (msg.rank ?? 0) + 1;
+            const eta = msg.rank_eta ? Math.round(msg.rank_eta) + " ثانية تقريباً" : "لحظات";
+            setProgress(55, `في طابور الـ GPU المجاني (الترتيب #${rank})`, `الوقت المتوقع: ${eta}`);
+          } else if (msg.msg === "process_starts") {
+            setProgress(70, "⚡ الـ GPU يعالج تعبيرات الوجه الآن...", "توليد حركة الشفاه والرمش والانفعالات");
+          } else if (msg.msg === "progress" && Array.isArray(msg.progress_data) && msg.progress_data[0]) {
+            const pd = msg.progress_data[0];
+            if (pd.length && pd.index != null) {
+              const frac = Math.min(96, 70 + Math.round((pd.index / pd.length) * 26));
+              setProgress(frac, "جارٍ توليد الإطارات الواقعية...", `${pd.index} / ${pd.length}`);
+            }
+          } else if (msg.msg === "process_completed") {
+            if (!msg.success) {
+              const errTxt = (msg.output && msg.output.error) || msg.title || "حدث خطأ في المحرك";
+              throw new Error(errTxt);
+            }
+            finalVideoUrl = extractVideoUrl(eng.base, msg.output && msg.output.data);
+          } else if (msg.msg === "queue_full") {
+            throw new Error("الطابور ممتلئ حالياً على هذا المحرك — جرّب محركاً آخر.");
+          }
+        }
+      }
+
+      if (!finalVideoUrl) throw new Error("انتهى التنفيذ بدون رابط فيديو — جرّب محركاً آخر أو أضف مفتاح Hugging Face مجاني.");
+
+      setProgress(100, "تم التوليد بنجاح!", "");
+      $("resultVideo").src = finalVideoUrl;
+      $("downloadVideoBtn").href = finalVideoUrl;
+      $("usedEngineTag").textContent = eng.name;
+      $("resultBox").classList.remove("hidden");
+    } catch (err) {
+      const msg = String(err && err.message || err);
+      $("fallbackBox").classList.remove("hidden");
+      if (/ZeroGPU|quota/i.test(msg)) {
+        $("fallbackMsg").innerHTML = "⏳ <strong>انتهت حصة الزوار المجانية للـ GPU على هذا المحرك.</strong><br>الحل المجاني فوراً (بدون بطاقة): افتح <em>مفتاح Hugging Face المجاني</em> أعلاه وضع مفتاح Read مجاني، أو بدّل للمحرك الآخر.";
+      } else {
+        $("fallbackMsg").textContent = "⚠️ " + msg;
+      }
+    } finally {
+      clearInterval(timer);
+      state.busy = false;
+      $("generateBtn").disabled = false;
+    }
+  }
+
+  $("generateBtn").addEventListener("click", runGeneration);
+  $("retryBtn").addEventListener("click", () => {
+    $("resultBox").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    drawPhoto();
+    drawWave();
+  });
+
+  drawPhoto();
+})();
+</script>
+</body>
+</html>
